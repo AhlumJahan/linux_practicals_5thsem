@@ -1,0 +1,83 @@
+# Practical 2: File Permissions and Text Editors
+
+## Aim
+To learn how to change file permissions in Linux using chmod and edit files using Nano and Vim editors.
+
+## 1. File Permissions
+
+Linux provides three basic file permissions:
+
+| Permission | Symbol | Value |
+|---|---|---|
+| Read | r | 4 |
+| Write | w | 2 |
+| Execute | x | 1 |
+
+## 2. Commands Used
+
+```bash
+touch file_name.txt
+echo "This is my second Linux practical." > file_name.txt
+ls -l file_name.txt
+chmod +x file_name.txt
+chmod 775 file_name.txt
+chmod 555 file_name.txt
+```
+
+### Explanation
+- `touch`: Creates a file.
+- `echo`: Writes text into a file.
+- `ls -l`: Displays file permissions.
+- `chmod +x`: Adds execute permission.
+- `chmod 775`: Gives read, write and execute permissions to the owner and group, and read and execute permissions to others.
+- `chmod 555`: Gives read and execute permissions to everyone, removing write permission.
+
+## 3. Using Nano Editor
+
+```bash
+nano file1.txt
+```
+
+Steps:
+1. Type the required text.
+2. Press Ctrl + O to save.
+3. Press Enter.
+4. Press Ctrl + X to exit.
+
+To view the file:
+
+```bash
+cat file1.txt
+```
+
+## 4. Using Vim Editor
+
+```bash
+vim file1.txt
+```
+
+Steps:
+1. Press `i` to enter insert mode.
+2. Type the required text.
+3. Press Esc.
+4. Type `:wq` and press Enter to save and exit.
+
+## 5. Removing Write Permission
+
+```bash
+chmod 555 file1.txt
+ls -l file1.txt
+nano file1.txt
+```
+
+Write permission is removed, so normal editing and saving should not be allowed for the file owner.
+
+Restore permissions:
+
+```bash
+chmod 775 file1.txt
+```
+
+## Conclusion
+
+In this practical, I learned how to view and change file permissions using chmod and how to create and edit files using Nano and Vim editors.
